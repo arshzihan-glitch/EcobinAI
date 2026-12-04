@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Smart Recycling Bin</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/webcamjs/1.0.26/webcam.js"></script>
+
+    <link rel="stylesheet" href="recycle.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>♻ EcoBin AI</h2>
+        <p>Smart Recycling System</p>
+    </nav>
+
+    <header class="hero">
+
+        <h1>AI SMART RECYCLING BIN</h1>
+
+        <p>Making recycling smarter, one item at a time.</p>
+
+        <p class="subtitle">
+            Use artificial intelligence to identify recyclable materials
+            and help protect our environment.
+        </p>
+
+    </header>
+
+    <main class="container">
+
+        <!-- AI CAMERA SECTION -->
+
+        <section class="section">
+
+            <h2>AI Material Scanner</h2>
+
+            <p class="description">
+                Place an item in front of your camera and let AI identify it.
+            </p>
+
+            <div class="materials">
+
+                <span>Plastic</span>
+                <span>Paper</span>
+                <span>Metal</span>
+
+            </div>
+
+            <div id="camera"></div>
+
+            <div class="buttons">
+
+                <button onclick="start_camera()">Start Camera</button>
+
+                <button onclick="stop_camera()" class="stop">
+                    Stop Camera
+                </button>
+
+                <button onclick="take_snapshot()" class="snapshot">
+                    Take Snapshot
+                </button>
+
+                <button onclick="check()" class="identify">
+                    Identify Material
+                </button>
+
+            </div>
+
+            <div class="result-box">
+
+                <h3>AI Detection Result</h3>
+
+                <div id="result"></div>
+
+                <h3 id="result_object_name"></h3>
+
+                <h3 id="result_object_accuracy"></h3>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECYCLING BINS -->
+
+        <section class="section">
+
+            <h2>Recycling Stations</h2>
+
+            <p class="description">
+                Every material belongs in the correct recycling bin.
+            </p>
+
+            <div class="bin-container">
+
+                <div class="bin plastic">
+
+                    <h3>Plastic Bin</h3>
+
+                    <p id="plastic_bin">Plastic</p>
+
+                </div>
+
+                <div class="bin paper">
+
+                    <h3>Paper Bin</h3>
+
+                    <p id="paper_bin">Paper</p>
+
+                </div>
+
+                <div class="bin metal">
+
+                    <h3>Metal Bin</h3>
+
+                    <p id="metal_bin">Metal</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECYCLING COUNTER -->
+
+        <section class="section">
+
+            <h2>Recycling Statistics</h2>
+
+            <p class="description">
+                Track how many recyclable items have been identified.
+            </p>
+
+            <div class="counter-container">
+
+                <div class="counter plastic-counter">
+
+                    <h3>Plastic</h3>
+
+                    <p id="plastic_count">0</p>
+
+                    <small>Items Recycled</small>
+
+                </div>
+
+                <div class="counter paper-counter">
+
+                    <h3>Paper</h3>
+
+                    <p id="paper_count">0</p>
+
+                    <small>Items Recycled</small>
+
+                </div>
+
+                <div class="counter metal-counter">
+
+                    <h3>Metal</h3>
+
+                    <p id="metal_count">0</p>
+
+                    <small>Items Recycled</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCAN HISTORY -->
+
+        <section class="section">
+
+            <h2>Scan History</h2>
+
+            <p class="description">
+                View your previously identified materials.
+            </p>
+
+            <div id="history" class="history-box">
+
+                No scans yet.
+
+            </div>
+
+        </section>
+
+
+        <!-- RECYCLING FACTS -->
+
+        <section class="section facts-section">
+
+            <h2>Did You Know?</h2>
+
+            <p id="facts">
+                Identify an item to discover an interesting recycling fact!
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <h3>♻ EcoBin AI</h3>
+
+        <p>Recycle Today. Protect Tomorrow.</p>
+
+        <small>AI Smart Recycling Bin Project</small>
+
+    </footer>
+
+    <script src="recycle.js"></script>
+
+</body>
+
+</html>
